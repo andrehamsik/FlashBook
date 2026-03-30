@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flash Book — Catálogo de Designs de Tatuagem</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Jost:wght@200;300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#faf6ef;
+  --cream2:#f3ede3;
+  --cream3:#ebe2d4;
+  --ink:#16130f;
+  --ink2:#3a3228;
+  --ink3:#8a7e70;
+  --gold:#b8922a;
+  --gold-light:#d4a843;
+  --gold-pale:#fdf6e8;
+  --gold-border:rgba(184,146,42,0.2);
+  --border:rgba(22,19,15,0.08);
+  --border2:rgba(22,19,15,0.04);
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'Jost',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.2rem 5rem;display:flex;align-items:center;justify-content:space-between;background:rgba(250,246,239,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:0.5rem;letter-spacing:0.05em}
+.logo-accent{color:var(--gold)}
+.logo-sub{font-family:'Space Mono',monospace;font-size:0.5rem;letter-spacing:0.2em;color:var(--ink3);text-transform:uppercase;display:block;margin-top:0.1rem}
+nav{display:flex;gap:2.5rem;align-items:center}
+nav a{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink3);text-decoration:none;transition:color 0.3s}
+nav a:hover{color:var(--gold)}
+.nav-new{font-family:'Space Mono',monospace;font-size:0.55rem;color:var(--gold);letter-spacing:0.1em;background:var(--gold-pale);padding:0.3rem 0.7rem;border:1px solid var(--gold-border)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:72px;border-bottom:1px solid var(--border)}
+.hero-left{padding:5rem;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--border);position:relative;overflow:hidden}
+.hero-bg-num{position:absolute;bottom:-3rem;right:-1rem;font-family:'Playfair Display',serif;font-size:18rem;font-weight:900;color:var(--gold);opacity:0.04;line-height:1;user-select:none;pointer-events:none}
+.hero-eyebrow{font-family:'Space Mono',monospace;font-size:0.6rem;color:var(--gold);letter-spacing:0.25em;text-transform:uppercase;margin-bottom:2rem;display:flex;align-items:center;gap:0.8rem;animation:fadeUp 0.8s ease both}
+.hero-eyebrow::before{content:'';width:24px;height:1px;background:var(--gold)}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(4rem,7vw,8rem);font-weight:900;line-height:0.9;letter-spacing:-0.02em;color:var(--ink);animation:fadeUp 0.8s ease 0.1s both}
+.hero-title em{font-style:italic;color:var(--gold);display:block}
+.hero-sub{font-size:1rem;color:var(--ink2);margin-top:2.5rem;max-width:380px;line-height:1.7;animation:fadeUp 0.8s ease 0.2s both;font-style:italic;font-family:'Playfair Display',serif}
+.hero-cta{margin-top:3rem;display:inline-flex;align-items:center;gap:1rem;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:white;text-decoration:none;background:var(--ink);padding:1rem 2.2rem;transition:all 0.3s;animation:fadeUp 0.8s ease 0.3s both;width:fit-content}
+.hero-cta:hover{background:var(--gold)}
+.hero-right{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;background:var(--border)}
+.hero-flash-cell{overflow:hidden;position:relative;background:var(--cream2);display:flex;align-items:center;justify-content:center;padding:2rem;cursor:pointer;transition:background 0.3s}
+.hero-flash-cell:hover{background:var(--cream3)}
+.hero-flash-cell svg{transition:transform 0.5s ease}
+.hero-flash-cell:hover svg{transform:scale(1.08) rotate(2deg)}
+.hero-flash-label{position:absolute;bottom:0.8rem;left:0;right:0;text-align:center;font-family:'Space Mono',monospace;font-size:0.5rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);opacity:0;transform:translateY(4px);transition:all 0.3s}
+.hero-flash-cell:hover .hero-flash-label{opacity:1;transform:translateY(0)}
+
+/* GOLD TICKER */
+.gold-ticker{background:var(--gold);overflow:hidden;padding:0.7rem 0}
+.gold-track{display:flex;gap:3rem;animation:marquee 25s linear infinite;width:max-content}
+.gold-item{font-family:'Playfair Display',serif;font-size:0.9rem;font-style:italic;white-space:nowrap;color:white;display:flex;align-items:center;gap:3rem}
+.gold-item::after{content:'✦';font-style:normal;font-size:0.4rem;opacity:0.6}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTION HEADER */
+.section-hdr{display:flex;align-items:center;gap:1.5rem;margin-bottom:4rem}
+.section-hdr-label{font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.section-hdr-line{flex:1;height:1px;background:var(--gold-border)}
+.section-hdr-num{font-family:'Playfair Display',serif;font-size:0.9rem;color:var(--ink3);font-style:italic}
+
+/* CATEGORIES STRIP */
+.categories-strip{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--border)}
+.cat-cell{padding:2rem 1rem;border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;gap:1.2rem;transition:background 0.3s;cursor:pointer;text-decoration:none;color:var(--ink)}
+.cat-cell:last-child{border-right:none}
+.cat-cell:hover{background:var(--gold-pale)}
+.cat-cell svg{width:64px;height:64px;transition:transform 0.4s}
+.cat-cell:hover svg{transform:scale(1.1)}
+.cat-name{font-family:'Space Mono',monospace;font-size:0.52rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink3);text-align:center}
+.cat-count{font-family:'Playfair Display',serif;font-size:0.85rem;font-style:italic;color:var(--gold)}
+
+/* FLASH GRID — Main catalog */
+.catalog-section{padding:6rem 5rem;max-width:1400px;margin:0 auto}
+.flash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--border)}
+.flash-card{background:var(--cream2);cursor:pointer;overflow:hidden;display:flex;flex-direction:column;transition:background 0.3s;text-decoration:none;color:var(--ink)}
+.flash-card:hover{background:var(--cream3)}
+.flash-card.featured{grid-column:span 2;grid-row:span 2}
+.flash-card.wide{grid-column:span 2}
+.flash-illustration{display:flex;align-items:center;justify-content:center;padding:3rem 2rem;background:var(--cream2);transition:background 0.3s;position:relative;overflow:hidden}
+.flash-card.featured .flash-illustration{padding:4rem}
+.flash-card:hover .flash-illustration{background:var(--cream3)}
+.flash-card .flash-illustration svg{transition:transform 0.6s ease}
+.flash-card:hover .flash-illustration svg{transform:scale(1.07) rotate(2deg)}
+.flash-body{padding:1.5rem 1.8rem 2rem;border-top:1px solid var(--gold-border)}
+.flash-cat{font-family:'Space Mono',monospace;font-size:0.52rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;display:block}
+.flash-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;line-height:1.2;margin-bottom:0.4rem}
+.flash-card.featured .flash-name{font-size:1.5rem}
+.flash-desc{font-size:0.74rem;color:var(--ink3);line-height:1.6;margin-bottom:1rem}
+.flash-tags{display:flex;gap:0.4rem;flex-wrap:wrap}
+.flash-tag{font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;background:var(--cream3);color:var(--ink3);padding:0.2rem 0.6rem;border:1px solid var(--border)}
+.flash-tag.gold{background:var(--gold-pale);color:var(--gold);border-color:var(--gold-border)}
+.flash-arrow{margin-top:1.2rem;font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:0.6rem;opacity:0;transform:translateY(4px);transition:all 0.3s}
+.flash-arrow::after{content:'';width:20px;height:1px;background:var(--gold);transition:width 0.3s}
+.flash-card:hover .flash-arrow{opacity:1;transform:translateY(0)}
+.flash-card:hover .flash-arrow::after{width:36px}
+
+/* FEATURED DESIGN */
+.featured-design{background:var(--ink);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.featured-inner{display:grid;grid-template-columns:1fr 1fr;max-width:1400px;margin:0 auto}
+.featured-illustration{display:flex;align-items:center;justify-content:center;padding:5rem;background:var(--ink);position:relative;overflow:hidden;min-height:500px}
+.featured-bg-text{position:absolute;font-family:'Playfair Display',serif;font-size:12rem;font-weight:900;color:rgba(184,146,42,0.06);line-height:1;user-select:none}
+.featured-content{padding:5rem;display:flex;flex-direction:column;justify-content:center;background:var(--cream)}
+.featured-eyebrow{font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.8rem}
+.featured-eyebrow::before{content:'';width:18px;height:1px;background:var(--gold)}
+.featured-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3.2rem);font-weight:700;line-height:1.1;color:var(--ink);margin-bottom:1.5rem}
+.featured-title em{font-style:italic;color:var(--gold)}
+.featured-text{font-size:0.88rem;color:var(--ink2);line-height:1.9;margin-bottom:1.5rem}
+.featured-specs{border-top:1px solid var(--border);padding-top:2rem;margin-top:1rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.spec-item{}
+.spec-label{font-family:'Space Mono',monospace;font-size:0.52rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink3);margin-bottom:0.3rem}
+.spec-value{font-family:'Playfair Display',serif;font-size:1rem;color:var(--ink)}
+
+/* STYLE GUIDE */
+.style-guide{padding:6rem 5rem;background:var(--cream2);border-top:1px solid var(--border)}
+.style-guide .inner{max-width:1400px;margin:0 auto}
+.style-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);margin-top:3rem}
+.style-card{background:var(--cream);padding:3rem 2.5rem;display:flex;flex-direction:column;gap:1.5rem;transition:background 0.3s}
+.style-card:hover{background:var(--gold-pale)}
+.style-card-illustration{display:flex;align-items:center;justify-content:center;height:160px}
+.style-card-illustration svg{transition:transform 0.5s ease}
+.style-card:hover .style-card-illustration svg{transform:scale(1.08)}
+.style-name{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--ink)}
+.style-desc{font-size:0.78rem;color:var(--ink3);line-height:1.7}
+.style-tags{display:flex;gap:0.4rem;flex-wrap:wrap}
+
+/* BODY PLACEMENT */
+.placement-section{padding:6rem 5rem;max-width:1400px;margin:0 auto}
+.placement-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--border);margin-top:3rem}
+.placement-cell{background:var(--cream2);padding:2.5rem 1.5rem;display:flex;flex-direction:column;align-items:center;gap:1rem;transition:background 0.3s;cursor:default}
+.placement-cell:hover{background:var(--cream3)}
+.placement-cell svg{width:80px;height:80px}
+.placement-name{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--ink);text-align:center}
+.placement-desc{font-size:0.7rem;color:var(--ink3);text-align:center;line-height:1.6}
+.placement-pain{display:flex;gap:2px;margin-top:0.3rem}
+.pain-dot{width:8px;height:8px;border-radius:50%;background:var(--cream3)}
+.pain-dot.active{background:var(--gold)}
+
+/* STUDIO CTA */
+.studio-cta{background:var(--ink);border-top:3px solid var(--gold)}
+.studio-inner{display:grid;grid-template-columns:1fr 1fr;max-width:1400px;margin:0 auto}
+.studio-illustration{display:flex;align-items:center;justify-content:center;padding:5rem;min-height:420px;position:relative;overflow:hidden}
+.studio-bg{position:absolute;font-family:'Playfair Display',serif;font-size:14rem;font-weight:900;color:rgba(184,146,42,0.05);line-height:1;user-select:none}
+.studio-content{padding:5rem;display:flex;flex-direction:column;justify-content:center;border-left:1px solid rgba(255,255,255,0.06)}
+.studio-content h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,3vw,2.8rem);font-weight:700;line-height:1.15;color:white;margin-bottom:1.5rem}
+.studio-content h2 em{font-style:italic;color:var(--gold-light)}
+.studio-content p{font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.9;margin-bottom:1rem;max-width:400px}
+.studio-details{border-top:1px solid rgba(255,255,255,0.08);padding-top:2rem;margin-top:1.5rem;display:flex;flex-direction:column}
+.sdr{display:grid;grid-template-columns:110px 1fr;padding:0.9rem 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+.sdr:last-child{border-bottom:none}
+.sdl{font-family:'Space Mono',monospace;font-size:0.5rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.3)}
+.sdv{font-size:0.84rem;color:white}
+.btn-gold{display:inline-block;margin-top:2rem;background:var(--gold);color:var(--ink);text-decoration:none;padding:1rem 2.5rem;font-family:'Jost',sans-serif;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;transition:background 0.3s;width:fit-content}
+.btn-gold:hover{background:var(--gold-light)}
+
+/* FOOTER */
+footer{background:var(--cream2);border-top:1px solid var(--border);padding:4rem 5rem 2rem}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:4rem;padding-bottom:3rem;border-bottom:1px solid var(--border);margin-bottom:2rem}
+.footer-logo{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--ink);margin-bottom:0.8rem}
+.footer-logo em{font-style:italic;color:var(--gold)}
+.footer-desc{font-size:0.76rem;line-height:1.8;color:var(--ink3);max-width:260px}
+.footer-col h4{font-family:'Space Mono',monospace;font-size:0.52rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink3);margin-bottom:1.2rem}
+.footer-col a{display:block;font-size:0.78rem;color:var(--ink2);text-decoration:none;margin-bottom:0.6rem;transition:color 0.3s;cursor:pointer}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:0.52rem;color:var(--ink3)}
+
+/* ARTICLE OVERLAY */
+.article-overlay{position:fixed;inset:0;background:var(--cream);z-index:200;overflow-y:auto;transform:translateX(100%);transition:transform 0.6s cubic-bezier(0.77,0,0.175,1)}
+.article-overlay.active{transform:translateX(0)}
+.article-close{position:fixed;top:1.8rem;right:3rem;z-index:201;background:none;border:1px solid var(--border);color:var(--ink);font-family:'Space Mono',monospace;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;padding:0.65rem 1.4rem;cursor:pointer;display:none;transition:all 0.3s}
+.article-close:hover{background:var(--gold);border-color:var(--gold);color:white}
+.article-close.visible{display:block}
+.design-hero{background:var(--ink);padding:7rem 5rem 5rem;display:flex;align-items:center;gap:6rem}
+.design-hero-illustration{flex-shrink:0;display:flex;align-items:center;justify-content:center;width:280px;height:280px}
+.design-hero-text{}
+.design-hero-cat{font-family:'Space Mono',monospace;font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:flex;align-items:center;gap:0.8rem}
+.design-hero-cat::before{content:'';width:18px;height:1px;background:var(--gold)}
+.design-hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,5vw,4.5rem);font-weight:900;color:white;line-height:0.95;margin-bottom:1rem}
+.design-hero-title em{font-style:italic;color:var(--gold-light)}
+.design-hero-desc{font-size:0.9rem;color:rgba(255,255,255,0.65);line-height:1.8;max-width:500px}
+.design-body-wrap{max-width:900px;margin:0 auto;padding:5rem 2rem 7rem}
+.design-body{font-size:1rem;line-height:1.9;color:var(--ink2)}
+.design-body p{margin-bottom:1.8rem}
+.design-body h2{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--ink);margin:3rem 0 1rem;font-style:italic}
+.design-body h2 em{color:var(--gold)}
+.design-spec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin:2.5rem 0}
+.design-spec-cell{background:var(--cream2);padding:1.5rem 2rem}
+.design-spec-label{font-family:'Space Mono',monospace;font-size:0.52rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink3);margin-bottom:0.4rem}
+.design-spec-val{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--ink)}
+.inspiration-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);margin:2.5rem 0}
+.inspo-cell{background:var(--cream2);display:flex;align-items:center;justify-content:center;padding:2.5rem;aspect-ratio:1/1;transition:background 0.3s}
+.inspo-cell:hover{background:var(--cream3)}
+.studio-callout{background:var(--gold-pale);border-left:3px solid var(--gold);padding:1.8rem 2rem;margin:3rem 0;font-style:italic;font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--ink);line-height:1.7}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{opacity:0;transform:translateY(18px);transition:opacity 0.8s ease,transform 0.8s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  header{padding:1.2rem 2rem}
+  .hero{grid-template-columns:1fr}
+  .hero-left{padding:5rem 2.5rem}
+  .hero-right{grid-template-columns:1fr 1fr;min-height:400px}
+  .categories-strip{grid-template-columns:repeat(3,1fr)}
+  .categories-strip .cat-cell:nth-child(4),.categories-strip .cat-cell:nth-child(5),.categories-strip .cat-cell:nth-child(6){border-top:1px solid var(--border)}
+  .catalog-section,.placement-section{padding:4rem 2.5rem}
+  .flash-grid{grid-template-columns:1fr 1fr}
+  .flash-card.featured,.flash-card.wide{grid-column:auto;grid-row:auto}
+  .featured-inner,.studio-inner{grid-template-columns:1fr}
+  .featured-illustration,.studio-illustration{min-height:280px;padding:3rem}
+  .featured-content,.studio-content{padding:3rem 2.5rem}
+  .style-guide{padding:4rem 2.5rem}
+  .style-grid{grid-template-columns:1fr}
+  .placement-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-top{grid-template-columns:1fr;gap:2rem}
+  footer{padding:3rem 2.5rem 2rem}
+  .design-hero{flex-direction:column;padding:6rem 2.5rem 3rem;gap:3rem}
+  .design-hero-illustration{width:200px;height:200px}
+  .design-body-wrap{padding:3rem 2rem 5rem}
+  .design-spec-grid{grid-template-columns:1fr}
+  .inspiration-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:650px){
+  .flash-grid{grid-template-columns:1fr}
+  .categories-strip{grid-template-columns:repeat(2,1fr)}
+  .placement-grid{grid-template-columns:1fr 1fr}
+  .footer-bottom{flex-direction:column;gap:0.5rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="logo" onclick="closeDesign()">
+    Flash<span class="logo-accent">Book</span>
+    <span class="logo-sub">Catálogo de Designs · André Hamsik Studio</span>
+  </a>
+  <nav>
+    <a href="#catalogo">Catálogo</a>
+    <a href="#estilos">Estilos</a>
+    <a href="#colocacao">Colocação</a>
+    <a href="#estudio">Estúdio</a>
+    <span class="nav-new">✦ Novo: Linha Fina</span>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-bg-num">F</div>
+    <p class="hero-eyebrow">Catálogo de Designs · Edição 2025</p>
+    <h1 class="hero-title">Flash<br><em>Book</em></h1>
+    <p class="hero-sub">O catálogo definitivo de designs de tatuagem — organizado por estilo, colocação e complexidade. Encontra a tua próxima tatuagem.</p>
+    <a href="#catalogo" class="hero-cta">Ver catálogo completo</a>
+  </div>
+  <div class="hero-right">
+    <!-- 4 mini flash illustrations -->
+    <div class="hero-flash-cell">
+      <!-- Rose -->
+      <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+        <circle cx="60" cy="48" r="28" stroke="#b8922a" stroke-width="0.8" fill="none"/>
+        <circle cx="60" cy="48" r="16" stroke="#b8922a" stroke-width="0.6" fill="none"/>
+        <path d="M60,20 Q76,30 76,48 Q76,66 60,76 Q44,66 44,48 Q44,30 60,20Z" stroke="#b8922a" stroke-width="0.6" fill="none"/>
+        <path d="M46,30 Q52,18 60,14 Q68,18 74,30" stroke="#b8922a" stroke-width="0.4" fill="none"/>
+        <path d="M46,66 Q52,78 60,82 Q68,78 74,66" stroke="#b8922a" stroke-width="0.4" fill="none"/>
+        <circle cx="60" cy="48" r="6" stroke="#b8922a" stroke-width="0.5" fill="none"/>
+        <line x1="60" y1="76" x2="60" y2="106" stroke="#b8922a" stroke-width="0.8"/>
+        <path d="M60,94 Q48,86 44,78" stroke="#b8922a" stroke-width="0.5" fill="none"/>
+        <path d="M60,90 Q72,82 76,74" stroke="#b8922a" stroke-width="0.5" fill="none"/>
+      </svg>
+      <span class="hero-flash-label">Rosa</span>
+    </div>
+    <div class="hero-flash-cell">
+      <!-- Crescent moon with stars -->
+      <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+        <path d="M60,15 Q88,32 86,62 Q84,88 60,98 Q78,80 76,58 Q74,34 60,15Z" stroke="#b8922a" stroke-width="0.9" fill="none"/>
+        <path d="M28,38 L30,31 L32,38 L39,40 L32,42 L30,49 L28,42 L21,40Z" stroke="#b8922a" stroke-width="0.6" fill="none"/>
+        <circle cx="92" cy="55" r="4" stroke="#b8922a" stroke-width="0.5" fill="none"/>
+        <circle cx="22" cy="68" r="3" stroke="#b8922a" stroke-width="0.5" fill="none"/>
+        <circle cx="86" cy="28" r="2" fill="#b8922a" opacity="0.5"/>
+        <circle cx="18" cy="48" r="1.5" fill="#b8922a" opacity="0.5"/>
+        <circle cx="100" cy="75" r="1.5" fill="#b8922a" opacity="0.4"/>
+        <circle cx="32" cy="20" r="1" fill="#b8922a" opacity="0.4"/>
+      </svg>
+      <span class="hero-flash-label">Lua Crescente</span>
+    </div>
+    <div class="hero-flash-cell">
+      <!-- Geometric diamond -->
+      <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+        <path d="M60,14 L96,50 L60,106 L24,50Z" stroke="#b8922a" stroke-width="0.8" fill="none"/>
+        <path d="M60,14 L96,50 L60,106 L24,50Z" stroke="#b8922a" stroke-width="0.3" fill="none" transform="translate(60,60) scale(0.65) translate(-60,-60)"/>
+        <line x1="24" y1="50" x2="96" y2="50" stroke="#b8922a" stroke-width="0.6"/>
+        <line x1="60" y1="14" x2="42" y2="50" stroke="#b8922a" stroke-width="0.4"/>
+        <line x1="60" y1="14" x2="78" y2="50" stroke="#b8922a" stroke-width="0.4"/>
+        <line x1="42" y1="50" x2="60" y2="106" stroke="#b8922a" stroke-width="0.4"/>
+        <line x1="78" y1="50" x2="60" y2="106" stroke="#b8922a" stroke-width="0.4"/>
+        <path d="M14,22 L16,16 L18,22 L24,24 L18,26 L16,32 L14,26 L8,24Z" stroke="#b8922a" stroke-width="0.5" fill="none"/>
+        <path d="M98,84 L100,78 L102,84 L108,86 L102,88 L100,94 L98,88 L92,86Z" stroke="#b8922a" stroke-width="0.5" fill="none"/>
+      </svg>
+      <span class="hero-flash-label">Diamante</span>
+    </div>
+    <div class="hero-flash-cell">
+      <!-- Butterfly fine line -->
+      <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+        <path d="M60,60 Q42,32 22,34 Q12,44 22,56 Q32,68 60,60Z" stroke="#b8922a" stroke-width="0.8" fill="none"/>
+        <path d="M60,60 Q78,32 98,34 Q108,44 98,56 Q88,68 60,60Z" stroke="#b8922a" stroke-width="0.8" fill="none"/>
+        <path d="M60,60 Q44,76 30,84 Q20,90 24,98 Q34,102 60,60Z" stroke="#b8922a" stroke-width="0.8" fill="none"/>
+        <path d="M60,60 Q76,76 90,84 Q100,90 96,98 Q86,102 60,60Z" stroke="#b8922a" stroke-width="0.8" fill="none"/>
+        <path d="M60,42 Q57,52 60,60 Q63,52 60,42Z" stroke="#b8922a" stroke-width="0.6" fill="none"/>
+        <line x1="60" y1="42" x2="54" y2="34" stroke="#b8922a" stroke-width="0.5"/>
+        <line x1="60" y1="42" x2="66" y2="34" stroke="#b8922a" stroke-width="0.5"/>
+        <path d="M36,44 Q42,38 50,40" stroke="#b8922a" stroke-width="0.4" fill="none"/>
+        <path d="M84,44 Q78,38 70,40" stroke="#b8922a" stroke-width="0.4" fill="none"/>
+      </svg>
+      <span class="hero-flash-label">Borboleta</span>
+    </div>
+  </div>
+</section>
+
+<!-- GOLD TICKER -->
+<div class="gold-ticker">
+  <div class="gold-track">
+    <span class="gold-item">Rosa Botânica</span>
+    <span class="gold-item">Lua Crescente</span>
+    <span class="gold-item">Serpente</span>
+    <span class="gold-item">Diamante Geométrico</span>
+    <span class="gold-item">Borboleta</span>
+    <span class="gold-item">Constelação</span>
+    <span class="gold-item">Mandala</span>
+    <span class="gold-item">Olho Místico</span>
+    <span class="gold-item">Flor de Cerejeira</span>
+    <span class="gold-item">Gato de Linha Fina</span>
+    <span class="gold-item">Rosa Botânica</span>
+    <span class="gold-item">Lua Crescente</span>
+    <span class="gold-item">Serpente</span>
+    <span class="gold-item">Diamante Geométrico</span>
+    <span class="gold-item">Borboleta</span>
+    <span class="gold-item">Constelação</span>
+    <span class="gold-item">Mandala</span>
+    <span class="gold-item">Olho Místico</span>
+    <span class="gold-item">Flor de Cerejeira</span>
+    <span class="gold-item">Gato de Linha Fina</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="categories-strip">
+  <a class="cat-cell fade-in" href="#catalogo">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="26" r="16" stroke="#b8922a" stroke-width="0.8" fill="none"/>
+      <circle cx="32" cy="26" r="9" stroke="#b8922a" stroke-width="0.5" fill="none"/>
+      <path d="M32,10 Q40,16 40,26 Q40,36 32,42 Q24,36 24,26 Q24,16 32,10Z" stroke="#b8922a" stroke-width="0.5" fill="none"/>
+      <line x1="32" y1="42" x2="32" y2="56" stroke="#b8922a" stroke-width="0.7"/>
+      <path d="M32,52 Q24,46 20,40" stroke="#b8922a" stroke-width="0.5" fill="none"/>
+    </svg>
+    <span class="cat-name">Botânico</span>
+    <span class="cat-count">24 designs</span>
+  </a>
+  <a class="cat-cell fade-in" href="#catalogo">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+      <path d="M32,8 Q46,18 44,34 Q42,48 32,54 Q38,44 36,32 Q34,20 32,8Z" stroke="#b8922a" stroke-width="0.8" fill="none"/>
+      <path d="M16,24 L18,18 L20,24 L26,26 L20,28 L18,34 L16,28 L10,26Z" stroke="#b8922a" stroke-width="0.5" fill="none"/>
+      <circle cx="48" cy="30" r="3" stroke="#b8922a" stroke-width="0.5" fill="none"/>
+      <circle cx="14" cy="42" r="2.5" stroke="#b8922a" stroke-width="0.5" fill="none"/>
+      <circle cx="46" cy="14" r="1.5" fill="#b8922a" opacity="0.5"/>
+    </svg>
+    <span class="cat-name">Celestial</span>
+    <span class="cat-count">18 designs</span>
+  </a>
+  <a class="cat-cell fade-in" href="#catalogo">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+      <path d="M32,8 L52,28 L32,56 L12,28Z" stroke="#b8922a" stroke-width="0.8" fill="none"/>
+      <line x1="12" y1="28" x2="52" y2="28" stroke="#b8922a" stroke-width="0.5"/>
+      <line x1="32" y1="8" x2="22" y2="28" stroke="#b8922a" stroke-width="0.4"/>
+      <line x1="32" y1="8" x2="42" y2="28" stroke="#b8922a" stroke-width="0.4"/>
+      <path d="M8,12 L9.5,7 L11,12 L16,13.5 L11,15 L9.5,20 L8,15 L3,13.5Z" stroke="#b8922a" stroke-width="0.5" fill="none"/>
+    </svg>
+    <span class="cat-name">Geométrico</span>
+    <span class="cat-count">31 designs</span>
+  </a>
+  <a class="cat-cell fade-in" href="#catalogo">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+      <path d="M32,32 Q18,12 8,14 Q2,22 8,30 Q14,38 32,32Z" stroke="#b8922a" stroke-width="0.8" fill="none"/>
+      <path d="M32,32 Q46,12 56,14 Q62,22 56,30 Q50,38 32,32Z" stroke="#b8922a" stroke-width="0.8" fill="none"/>
+      <path d="M32,32 Q20,46 10,52 Q4,56 6,62 Q14,64 32,32Z" stroke="#b8922a" stroke-width="0.8" fill="none"/>
+      <path d="M32,32 Q44,46 54,52 Q60,56 58,62 Q50,64 32,32Z" stroke="#b8922a" stroke-width="0.8" fill="none"/>
+      <path d="M32,18 Q30,26 32,32 Q34,26 32,18Z" stroke="#b8922a" stroke-width="0.5" fill="none"/>
+    </svg>
+    <span class="cat-name">Animais</span>
+    <span class="cat-count">22 designs</span>
+  </a>
+  <a class="cat-cell fade-in" href="#catalogo">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="32" r="22" stroke="#b8922a" stroke-width="0.7" fill="none"/>
+      <circle cx="32" cy="32" r="15" stroke="#b8922a" stroke-width="0.4" fill="none"/>
+      <circle cx="32" cy="32" r="8" stroke="#b8922a" stroke-width="0.5" fill="none"/>
+      <circle cx="32" cy="32" r="3" stroke="#b8922a" stroke-width="0.5" fill="none"/>
+      <line x1="32" y1="10" x2="32" y2="54" stroke="#b8922a" stroke-width="0.3"/>
+      <line x1="10" y1="32" x2="54" y2="32" stroke="#b8922a" stroke-width="0.3"/>
+      <line x1="16" y1="16" x2="48" y2="48" stroke="#b8922a" stroke-width="0.3"/>
+      <line x1="48" y1="16" x2="16" y2="48" stroke="#b8922a" stroke-width="0.3"/>
+    </svg>
+    <span class="cat-name">Mandala</span>
+    <span class="cat-count">15 designs</span>
+  </a>
+  <a class="cat-cell fade-in" href="#catalogo">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+      <path d="M32,56 Q24,44 26,32 Q28,20 20,12 Q14,6 18,2 Q26,0 30,12" stroke="#b8922a" stroke-width="0.8" fill="none"/>
+      <ellipse cx="28" cy="10" rx="7" ry="4.5" stroke="#b8922a" stroke-width="0.7" fill="none" transform="rotate(-20,28,10)"/>
+      <circle cx="31" cy="8" r="1.2" fill="#b8922a" opacity="0.6"/>
+      <path d="M34,14 L39,12 M39,12 L41,9 M39,12 L41,15" stroke="#b8922a" stroke-width="0.5" fill="none"/>
+      <circle cx="26" cy="36" r="8" stroke="#b8922a" stroke-width="0.4" fill="none"/>
+    </svg>
+    <span class="cat-name">Serpente</span>
+    <span class="cat-count">12 designs</span>
+  </a>
+</div>
+
+<!-- CATALOG -->
+<div class="catalog-section" id="catalogo">
+  <div class="section-hdr fade-in">
+    <span class="section-hdr-label">Catálogo</span>
+    <div class="section-hdr-line"></div>
+    <span class="section-hdr-num">122 designs disponíveis</span>
+  </div>
+  <div class="flash-grid">
+
+    <!-- Featured: Rosa -->
+    <div class="flash-card featured fade-in" onclick="openDesign(0)">
+      <div class="flash-illustration" style="min-height:300px">
+        <svg width="220" height="260" viewBox="0 0 220 260" fill="none">
+          <circle cx="110" cy="90" r="55" stroke="#16130f" stroke-width="0.9" fill="none"/>
+          <circle cx="110" cy="90" r="35" stroke="#16130f" stroke-width="0.6" fill="none"/>
+          <circle cx="110" cy="90" r="18" stroke="#16130f" stroke-width="0.5" fill="none"/>
+          <path d="M110,35 Q138,50 138,90 Q138,130 110,145 Q82,130 82,90 Q82,50 110,35Z" stroke="#16130f" stroke-width="0.6" fill="none"/>
+          <path d="M88,52 Q98,30 110,25 Q122,30 132,52" stroke="#16130f" stroke-width="0.5" fill="none"/>
+          <path d="M88,128 Q98,150 110,155 Q122,150 132,128" stroke="#16130f" stroke-width="0.5" fill="none"/>
+          <line x1="110" y1="145" x2="110" y2="220" stroke="#16130f" stroke-width="0.9"/>
+          <path d="M110,192 Q88,176 80,160" stroke="#16130f" stroke-width="0.6" fill="none"/>
+          <path d="M110,184 Q132,168 140,152" stroke="#16130f" stroke-width="0.6" fill="none"/>
+          <circle cx="86" cy="172" r="5" stroke="#16130f" stroke-width="0.5" fill="none"/>
+          <path d="M80,166 Q74,158 76,150 Q82,154 80,166Z" stroke="#16130f" stroke-width="0.4" fill="none"/>
+          <circle cx="134" cy="162" r="5" stroke="#16130f" stroke-width="0.5" fill="none"/>
+          <path d="M140,156 Q146,148 144,140 Q138,144 140,156Z" stroke="#16130f" stroke-width="0.4" fill="none"/>
+          <circle cx="64" cy="140" r="3" stroke="#16130f" stroke-width="0.4" fill="none"/>
+          <circle cx="156" cy="130" r="3" stroke="#16130f" stroke-width="0.4" fill="none"/>
+          <circle cx="55" cy="80" r="2" fill="#16130f" opacity="0.2"/>
+          <circle cx="165" cy="75" r="2" fill="#16130f" opacity="0.2"/>
+          <circle cx="50" cy="105" r="1.5" fill="#16130f" opacity="0.15"/>
+        </svg>
+      </div>
+      <div class="flash-body">
+        <span class="flash-cat">Botânico · Destaque</span>
+        <div class="flash-name">Rosa Botânica Clássica</div>
+        <p class="flash-desc">O design mais atemporal da tatuagem de linha fina. Pétalas delicadas, folhas naturais e um caule elegante. Personalizável em tamanho e detalhe.</p>
+        <div class="flash-tags">
+          <span class="flash-tag gold">✦ Mais pedido</span>
+          <span class="flash-tag">Linha fina</span>
+          <span class="flash-tag">Feminino</span>
+          <span class="flash-tag">Atemporal</span>
+        </div>
+        <div class="flash-arrow">Ver design completo</div>
+      </div>
+    </div>
+
+    <!-- Lua Crescente -->
+    <div class="flash-card fade-in" onclick="openDesign(1)">
+      <div class="flash-illustration">
+        <svg width="140" height="140" viewBox="0 0 140 140" fill="none">
+          <path d="M70,18 Q102,36 100,70 Q98,100 70,112 Q88,94 86,68 Q84,40 70,18Z" stroke="#16130f" stroke-width="0.9" fill="none"/>
+          <path d="M32,42 L34.5,34 L37,42 L45,44.5 L37,47 L34.5,55 L32,47 L24,44.5Z" stroke="#16130f" stroke-width="0.6" fill="none"/>
+          <circle cx="108" cy="64" r="5" stroke="#16130f" stroke-width="0.5" fill="none"/>
+          <circle cx="24" cy="82" r="4" stroke="#16130f" stroke-width="0.5" fill="none"/>
+          <circle cx="100" cy="28" r="2.5" fill="#16130f" opacity="0.4"/>
+          <circle cx="16" cy="55" r="2" fill="#16130f" opacity="0.4"/>
+          <circle cx="118" cy="90" r="2" fill="#16130f" opacity="0.3"/>
+          <circle cx="38" cy="18" r="1.5" fill="#16130f" opacity="0.3"/>
+        </svg>
+      </div>
+      <div class="flash-body">
+        <span class="flash-cat">Celestial</span>
+        <div class="flash-name">Lua Crescente & Estrelas</div>
+        <p class="flash-desc">Mística e elegante. A lua crescente acompanhada de estrelas e constelações. Um clássico da tatuagem minimalista.</p>
+        <div class="flash-tags"><span class="flash-tag gold">✦ Popular</span><span class="flash-tag">Celestial</span></div>
+        <div class="flash-arrow">Ver design</div>
+      </div>
+    </div>
+
+    <!-- Borboleta -->
+    <div class="flash-card fade-in" onclick="openDesign(2)">
+      <div class="flash-illustration">
+        <svg width="140" height="140" viewBox="0 0 140 140" fill="none">
+          <path d="M70,70 Q50,40 28,42 Q16,52 28,64 Q40,76 70,70Z" stroke="#16130f" stroke-width="0.8" fill="none"/>
+          <path d="M70,70 Q90,40 112,42 Q124,52 112,64 Q100,76 70,70Z" stroke="#16130f" stroke-width="0.8" fill="none"/>
+          <path d="M70,70 Q54,88 38,96 Q28,102 32,110 Q42,114 70,70Z" stroke="#16130f" stroke-width="0.8" fill="none"/>
+          <path d="M70,70 Q86,88 102,96 Q112,102 108,110 Q98,114 70,70Z" stroke="#16130f" stroke-width="0.8" fill="none"/>
+          <path d="M70,52 Q67,62 70,70 Q73,62 70,52Z" stroke="#16130f" stroke-width="0.6" fill="none"/>
+          <line x1="70" y1="52" x2="63" y2="42" stroke="#16130f" stroke-width="0.5"/>
+          <line x1="70" y1="52" x2="77" y2="42" stroke="#16130f" stroke-width="0.5"/>
+          <path d="M42,52 Q50,44 60,46" stroke="#16130f" stroke-width="0.4" fill="none"/>
+          <path d="M98,52 Q90,44 80,46" stroke="#16130f" stroke-width="0.4" fill="none"/>
+        </svg>
+      </div>
+      <div class="flash-body">
+        <span class="flash-cat">Animais</span>
+        <div class="flash-name">Borboleta Delicada</div>
+        <p class="flash-desc">Transformação e leveza em traços finos. Asas simétricas com detalhes intrincados. Perfeita no pulso ou no pescoço.</p>
+        <div class="flash-tags"><span class="flash-tag">Animais</span><span class="flash-tag">Pulso</span></div>
+        <div class="flash-arrow">Ver design</div>
+      </div>
+    </div>
+
+    <!-- Serpente -->
+    <div class="flash-card fade-in" onclick="openDesign(3)">
+      <div class="flash-illustration">
+        <svg width="140" height="160" viewBox="0 0 140 160" fill="none">
+          <path d="M70,150 Q52,134 54,116 Q56,100 42,86 Q28,72 32,58 Q36,44 52,42" stroke="#16130f" stroke-width="0.9" fill="none"/>
+          <ellipse cx="62" cy="36" rx="14" ry="9" stroke="#16130f" stroke-width="0.8" fill="none" transform="rotate(-20,62,36)"/>
+          <circle cx="66" cy="33" r="1.8" fill="#16130f" opacity="0.6"/>
+          <path d="M72,42 L78,39 M78,39 L80,36 M78,39 L80,42" stroke="#16130f" stroke-width="0.5" fill="none"/>
+          <circle cx="52" cy="100" r="14" stroke="#16130f" stroke-width="0.4" fill="none"/>
+          <circle cx="52" cy="100" r="6" stroke="#16130f" stroke-width="0.3" fill="none"/>
+          <path d="M90,90 Q92,82 88,76 Q84,82 90,90Z" stroke="#16130f" stroke-width="0.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="flash-body">
+        <span class="flash-cat">Serpente</span>
+        <div class="flash-name">Serpente Enrolada</div>
+        <p class="flash-desc">Mistério e transformação. A serpente em linha fina com detalhe de escamas e o característico olhar penetrante.</p>
+        <div class="flash-tags"><span class="flash-tag">Serpente</span><span class="flash-tag">Místico</span></div>
+        <div class="flash-arrow">Ver design</div>
+      </div>
+    </div>
+
+    <!-- Mandala wide -->
+    <div class="flash-card wide fade-in" onclick="openDesign(4)">
+      <div class="flash-illustration" style="padding:2.5rem">
+        <svg width="200" height="140" viewBox="0 0 200 140" fill="none">
+          <circle cx="100" cy="70" r="60" stroke="#16130f" stroke-width="0.6" fill="none"/>
+          <circle cx="100" cy="70" r="48" stroke="#16130f" stroke-width="0.4" fill="none"/>
+          <circle cx="100" cy="70" r="34" stroke="#16130f" stroke-width="0.5" fill="none"/>
+          <circle cx="100" cy="70" r="20" stroke="#16130f" stroke-width="0.5" fill="none"/>
+          <circle cx="100" cy="70" r="8" stroke="#16130f" stroke-width="0.5" fill="none"/>
+          <circle cx="100" cy="70" r="3" fill="#16130f" opacity="0.3"/>
+          <line x1="100" y1="10" x2="100" y2="130" stroke="#16130f" stroke-width="0.3"/>
+          <line x1="40" y1="70" x2="160" y2="70" stroke="#16130f" stroke-width="0.3"/>
+          <line x1="58" y1="18" x2="142" y2="122" stroke="#16130f" stroke-width="0.3"/>
+          <line x1="142" y1="18" x2="58" y2="122" stroke="#16130f" stroke-width="0.3"/>
+          <line x1="40" y1="40" x2="160" y2="100" stroke="#16130f" stroke-width="0.2"/>
+          <line x1="160" y1="40" x2="40" y2="100" stroke="#16130f" stroke-width="0.2"/>
+          <path d="M100,36 L104,50 L100,46 L96,50Z" stroke="#16130f" stroke-width="0.5" fill="none"/>
+          <path d="M100,104 L104,90 L100,94 L96,90Z" stroke="#16130f" stroke-width="0.5" fill="none"/>
+          <path d="M64,70 L78,66 L74,70 L78,74Z" stroke="#16130f" stroke-width="0.5" fill="none"/>
+          <path d="M136,70 L122,66 L126,70 L122,74Z" stroke="#16130f" stroke-width="0.5" fill="none"/>
+          <circle cx="100" cy="22" r="4" stroke="#16130f" stroke-width="0.4" fill="none"/>
+          <circle cx="100" cy="118" r="4" stroke="#16130f" stroke-width="0.4" fill="none"/>
+          <circle cx="42" cy="70" r="4" stroke="#16130f" stroke-width="0.4" fill="none"/>
+          <circle cx="158" cy="70" r="4" stroke="#16130f" stroke-width="0.4" fill="none"/>
+        </svg>
+      </div>
+      <div class="flash-body">
+        <span class="flash-cat">Mandala · Geométrico</span>
+        <div class="flash-name">Mandala Sagrada Completa</div>
+        <p class="flash-desc">Geometria sagrada com 8 eixos de simetria. Um dos designs mais técnicos e impressionantes da linha fina. Requer mão firme e precisão absoluta.</p>
+        <div class="flash-tags"><span class="flash-tag gold">✦ Técnico</span><span class="flash-tag">Mandala</span><span class="flash-tag">Costas</span><span class="flash-tag">Braço</span></div>
+        <div class="flash-arrow">Ver design completo</div>
+      </div>
+    </div>
+
+    <!-- Olho -->
+    <div class="flash-card fade-in" onclick="openDesign(5)">
+      <div class="flash-illustration">
+        <svg width="140" height="120" viewBox="0 0 140 120" fill="none">
+          <path d="M14,60 Q70,14 126,60 Q70,106 14,60Z" stroke="#16130f" stroke-width="0.9" fill="none"/>
+          <circle cx="70" cy="60" r="24" stroke="#16130f" stroke-width="0.7" fill="none"/>
+          <circle cx="70" cy="60" r="14" stroke="#16130f" stroke-width="0.6" fill="none"/>
+          <circle cx="70" cy="60" r="6" fill="#16130f" opacity="0.12"/>
+          <circle cx="75" cy="55" r="3.5" fill="#16130f" opacity="0.5"/>
+          <line x1="42" y1="34" x2="40" y2="22" stroke="#16130f" stroke-width="0.4"/>
+          <line x1="56" y1="26" x2="55" y2="14" stroke="#16130f" stroke-width="0.4"/>
+          <line x1="70" y1="24" x2="70" y2="12" stroke="#16130f" stroke-width="0.4"/>
+          <line x1="84" y1="26" x2="85" y2="14" stroke="#16130f" stroke-width="0.4"/>
+          <line x1="98" y1="34" x2="100" y2="22" stroke="#16130f" stroke-width="0.4"/>
+          <path d="M70,84 Q65,96 70,104 Q75,96 70,84Z" stroke="#16130f" stroke-width="0.5" fill="none"/>
+        </svg>
+      </div>
+      <div class="flash-body">
+        <span class="flash-cat">Místico</span>
+        <div class="flash-name">Olho Místico</div>
+        <p class="flash-desc">O olho que tudo vê, em linha fina com cílios detalhados e uma lágrima delicada. Símbolo de proteção e intuição.</p>
+        <div class="flash-tags"><span class="flash-tag">Místico</span><span class="flash-tag">Pulso</span></div>
+        <div class="flash-arrow">Ver design</div>
+      </div>
+    </div>
+
+    <!-- Gato -->
+    <div class="flash-card fade-in" onclick="openDesign(6)">
+      <div class="flash-illustration">
+        <svg width="140" height="160" viewBox="0 0 140 160" fill="none">
+          <circle cx="70" cy="58" r="28" stroke="#16130f" stroke-width="0.7" fill="none"/>
+          <path d="M46,36 L40,14 L62,32" stroke="#16130f" stroke-width="0.7" fill="none"/>
+          <path d="M94,36 L100,14 L78,32" stroke="#16130f" stroke-width="0.7" fill="none"/>
+          <path d="M49,35 L44,18 L60,31" stroke="#16130f" stroke-width="0.3" fill="none"/>
+          <path d="M91,35 L96,18 L80,31" stroke="#16130f" stroke-width="0.3" fill="none"/>
+          <path d="M52,56 Q58,48 64,56 Q58,64 52,56Z" stroke="#16130f" stroke-width="0.6" fill="none"/>
+          <path d="M76,56 Q82,48 88,56 Q82,64 76,56Z" stroke="#16130f" stroke-width="0.6" fill="none"/>
+          <path d="M68,66 L70,63 L72,66 L70,68Z" stroke="#16130f" stroke-width="0.5" fill="none"/>
+          <path d="M70,68 Q64,74 58,72" stroke="#16130f" stroke-width="0.4" fill="none"/>
+          <path d="M70,68 Q76,74 82,72" stroke="#16130f" stroke-width="0.4" fill="none"/>
+          <line x1="36" y1="65" x2="56" y2="65" stroke="#16130f" stroke-width="0.35"/>
+          <line x1="36" y1="61" x2="56" y2="63" stroke="#16130f" stroke-width="0.35"/>
+          <line x1="104" y1="65" x2="84" y2="65" stroke="#16130f" stroke-width="0.35"/>
+          <line x1="104" y1="61" x2="84" y2="63" stroke="#16130f" stroke-width="0.35"/>
+          <path d="M44,90 Q38,106 44,118 Q54,124 70,122 Q86,124 96,118 Q102,106 96,90" stroke="#16130f" stroke-width="0.6" fill="none"/>
+          <path d="M52,122 Q50,134 54,138" stroke="#16130f" stroke-width="0.5" fill="none"/>
+          <path d="M88,122 Q90,134 86,138" stroke="#16130f" stroke-width="0.5" fill="none"/>
+          <path d="M70,86 Q62,82 56,76 Q62,74 70,78 Q78,74 84,76 Q78,82 70,86Z" stroke="#16130f" stroke-width="0.4" fill="none"/>
+        </svg>
+      </div>
+      <div class="flash-body">
+        <span class="flash-cat">Animais</span>
+        <div class="flash-name">Gato de Linha Fina</div>
+        <p class="flash-desc">Um felino elegante em traços mínimos — orelhas pontiagudas, bigodes delicados e um corpo cheio de graça. Irresistível.</p>
+        <div class="flash-tags"><span class="flash-tag">Animais</span><span class="flash-tag">Minimalista</span></div>
+        <div class="flash-arrow">Ver design</div>
+      </div>
+    </div>
+
+    <!-- Constelação -->
+    <div class="flash-card fade-in" onclick="openDesign(7)">
+      <div class="flash-illustration">
+        <svg width="140" height="140" viewBox="0 0 140 140" fill="none">
+          <!-- Orion constellation -->
+          <circle cx="70" cy="20" r="3" fill="#16130f" opacity="0.7"/>
+          <circle cx="90" cy="30" r="2.5" fill="#16130f" opacity="0.7"/>
+          <circle cx="50" cy="32" r="2.5" fill="#16130f" opacity="0.7"/>
+          <circle cx="55" cy="58" r="3.5" fill="#16130f" opacity="0.7"/>
+          <circle cx="85" cy="60" r="3.5" fill="#16130f" opacity="0.7"/>
+          <circle cx="70" cy="65" r="2.5" fill="#16130f" opacity="0.5"/>
+          <circle cx="48" cy="90" r="3" fill="#16130f" opacity="0.7"/>
+          <circle cx="92" cy="88" r="3" fill="#16130f" opacity="0.7"/>
+          <line x1="70" y1="20" x2="90" y2="30" stroke="#16130f" stroke-width="0.4" opacity="0.5"/>
+          <line x1="70" y1="20" x2="50" y2="32" stroke="#16130f" stroke-width="0.4" opacity="0.5"/>
+          <line x1="55" y1="58" x2="70" y2="65" stroke="#16130f" stroke-width="0.5" opacity="0.5"/>
+          <line x1="85" y1="60" x2="70" y2="65" stroke="#16130f" stroke-width="0.5" opacity="0.5"/>
+          <line x1="55" y1="58" x2="48" y2="90" stroke="#16130f" stroke-width="0.4" opacity="0.5"/>
+          <line x1="85" y1="60" x2="92" y2="88" stroke="#16130f" stroke-width="0.4" opacity="0.5"/>
+          <line x1="50" y1="32" x2="55" y2="58" stroke="#16130f" stroke-width="0.4" opacity="0.4"/>
+          <line x1="90" y1="30" x2="85" y2="60" stroke="#16130f" stroke-width="0.4" opacity="0.4"/>
+          <circle cx="30" cy="50" r="1.5" fill="#16130f" opacity="0.3"/>
+          <circle cx="110" cy="45" r="1.5" fill="#16130f" opacity="0.3"/>
+          <circle cx="20" cy="80" r="1" fill="#16130f" opacity="0.2"/>
+          <circle cx="120" cy="100" r="1" fill="#16130f" opacity="0.2"/>
+          <circle cx="60" cy="110" r="1.5" fill="#16130f" opacity="0.25"/>
+          <circle cx="100" cy="115" r="1" fill="#16130f" opacity="0.2"/>
+        </svg>
+      </div>
+      <div class="flash-body">
+        <span class="flash-cat">Celestial</span>
+        <div class="flash-name">Constelação de Orion</div>
+        <p class="flash-desc">As estrelas mais reconhecíveis do céu noturno, ligadas por linhas delicadas. Elegante no pulso ou na clavícula.</p>
+        <div class="flash-tags"><span class="flash-tag gold">✦ Trending</span><span class="flash-tag">Celestial</span></div>
+        <div class="flash-arrow">Ver design</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FEATURED DESIGN -->
+<div class="featured-design fade-in">
+  <div class="featured-inner">
+    <div class="featured-illustration">
+      <div class="featured-bg-text">R</div>
+      <svg width="280" height="320" viewBox="0 0 280 320" fill="none">
+        <circle cx="140" cy="110" r="70" stroke="rgba(184,146,42,0.6)" stroke-width="0.8" fill="none"/>
+        <circle cx="140" cy="110" r="46" stroke="rgba(184,146,42,0.4)" stroke-width="0.6" fill="none"/>
+        <circle cx="140" cy="110" r="26" stroke="rgba(184,146,42,0.5)" stroke-width="0.5" fill="none"/>
+        <path d="M140,40 Q176,60 176,110 Q176,160 140,180 Q104,160 104,110 Q104,60 140,40Z" stroke="rgba(184,146,42,0.5)" stroke-width="0.6" fill="none"/>
+        <path d="M108,62 Q122,36 140,30 Q158,36 172,62" stroke="rgba(184,146,42,0.4)" fill="none" stroke-width="0.5"/>
+        <path d="M108,158 Q122,184 140,190 Q158,184 172,158" stroke="rgba(184,146,42,0.4)" fill="none" stroke-width="0.5"/>
+        <line x1="140" y1="180" x2="140" y2="280" stroke="rgba(184,146,42,0.6)" stroke-width="0.9"/>
+        <path d="M140,244 Q112,224 102,204" stroke="rgba(184,146,42,0.5)" fill="none" stroke-width="0.6"/>
+        <path d="M140,234 Q168,214 178,194" stroke="rgba(184,146,42,0.5)" fill="none" stroke-width="0.6"/>
+        <circle cx="106" cy="216" r="7" stroke="rgba(184,146,42,0.5)" stroke-width="0.5" fill="none"/>
+        <circle cx="174" cy="205" r="7" stroke="rgba(184,146,42,0.5)" stroke-width="0.5" fill="none"/>
+        <path d="M98,210 Q88,198 90,186 Q102,192 98,210Z" stroke="rgba(184,146,42,0.4)" fill="none" stroke-width="0.4"/>
+        <path d="M182,198 Q192,186 190,174 Q178,180 182,198Z" stroke="rgba(184,146,42,0.4)" fill="none" stroke-width="0.4"/>
+        <circle cx="76" cy="172" r="4" stroke="rgba(184,146,42,0.35)" stroke-width="0.4" fill="none"/>
+        <circle cx="205" cy="162" r="4" stroke="rgba(184,146,42,0.35)" stroke-width="0.4" fill="none"/>
+      </svg>
+    </div>
+    <div class="featured-content">
+      <div class="featured-eyebrow">Design em destaque</div>
+      <h2 class="featured-title">A Rosa Botânica — <em>o design mais tatuado</em> de linha fina</h2>
+      <p class="featured-text">A rosa de linha fina é, de longe, o design mais pedido em estúdios de tatuagem em todo o mundo. E percebe-se porquê — é ao mesmo tempo feminina e forte, delicada e presente, clássica e sempre atual.</p>
+      <p class="featured-text">No André Hamsik Tattoo Studio, este design é adaptado especificamente para cada pessoa — o tamanho, o número de folhas, a abertura da flor, os detalhes do caule. Nunca dois iguais.</p>
+      <div class="featured-specs">
+        <div class="spec-item"><div class="spec-label">Duração</div><div class="spec-value">45–90 minutos</div></div>
+        <div class="spec-item"><div class="spec-label">Complexidade</div><div class="spec-value">Média</div></div>
+        <div class="spec-item"><div class="spec-label">Melhor em</div><div class="spec-value">Antebraço, tornozelo</div></div>
+        <div class="spec-item"><div class="spec-label">Estilo</div><div class="spec-value">Linha fina</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STYLE GUIDE -->
+<div class="style-guide" id="estilos">
+  <div class="inner">
+    <div class="section-hdr fade-in">
+      <span class="section-hdr-label">Guia de estilos</span>
+      <div class="section-hdr-line"></div>
+      <span class="section-hdr-num">3 estilos principais</span>
+    </div>
+    <div class="style-grid">
+      <div class="style-card fade-in">
+        <div class="style-card-illustration">
+          <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="40" stroke="#16130f" stroke-width="0.5" fill="none"/>
+            <circle cx="60" cy="60" r="28" stroke="#16130f" stroke-width="0.4" fill="none"/>
+            <circle cx="60" cy="60" r="16" stroke="#16130f" stroke-width="0.5" fill="none"/>
+            <circle cx="60" cy="60" r="6" stroke="#16130f" stroke-width="0.4" fill="none"/>
+            <line x1="60" y1="20" x2="60" y2="100" stroke="#16130f" stroke-width="0.3"/>
+            <line x1="20" y1="60" x2="100" y2="60" stroke="#16130f" stroke-width="0.3"/>
+            <line x1="32" y1="32" x2="88" y2="88" stroke="#16130f" stroke-width="0.3"/>
+            <line x1="88" y1="32" x2="32" y2="88" stroke="#16130f" stroke-width="0.3"/>
+          </svg>
+        </div>
+        <div class="style-name">Minimalista Puro</div>
+        <p class="style-desc">Traços reduzidos ao essencial. Nada de excessos — apenas a linha que define a forma. O estilo mais elegante e atemporal. Ideal para quem quer algo discreto e sofisticado.</p>
+        <div class="style-tags"><span class="flash-tag gold">✦ Atemporal</span><span class="flash-tag">Simples</span><span class="flash-tag">Elegante</span></div>
+      </div>
+      <div class="style-card fade-in">
+        <div class="style-card-illustration">
+          <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="44" r="22" stroke="#16130f" stroke-width="0.8" fill="none"/>
+            <circle cx="60" cy="44" r="12" stroke="#16130f" stroke-width="0.5" fill="none"/>
+            <path d="M60,22 Q72,30 72,44 Q72,58 60,66 Q48,58 48,44 Q48,30 60,22Z" stroke="#16130f" stroke-width="0.5" fill="none"/>
+            <path d="M46,30 Q52,20 60,17 Q68,20 74,30" stroke="#16130f" stroke-width="0.4" fill="none"/>
+            <line x1="60" y1="66" x2="60" y2="96" stroke="#16130f" stroke-width="0.8"/>
+            <path d="M60,82 Q50,74 46,66" stroke="#16130f" stroke-width="0.5" fill="none"/>
+            <path d="M60,78 Q70,70 74,62" stroke="#16130f" stroke-width="0.5" fill="none"/>
+            <circle cx="48" cy="72" r="4" stroke="#16130f" stroke-width="0.4" fill="none"/>
+            <circle cx="72" cy="66" r="4" stroke="#16130f" stroke-width="0.4" fill="none"/>
+          </svg>
+        </div>
+        <div class="style-name">Botânico Detalhado</div>
+        <p class="style-desc">Flores, folhas e ramos com detalhe máximo. Cada pétala é desenhada individualmente, criando uma obra de arte na pele. Mais complexo, mais memorável.</p>
+        <div class="style-tags"><span class="flash-tag gold">✦ Mais pedido</span><span class="flash-tag">Natural</span><span class="flash-tag">Detalhado</span></div>
+      </div>
+      <div class="style-card fade-in">
+        <div class="style-card-illustration">
+          <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+            <path d="M60,14 L74,44 L106,44 L80,62 L90,92 L60,74 L30,92 L40,62 L14,44 L46,44Z" stroke="#16130f" stroke-width="0.8" fill="none"/>
+            <path d="M60,28 L69,50 L93,50 L73,63 L81,85 L60,72 L39,85 L47,63 L27,50 L51,50Z" stroke="#16130f" stroke-width="0.3" fill="none"/>
+            <circle cx="60" cy="60" r="8" stroke="#16130f" stroke-width="0.5" fill="none"/>
+          </svg>
+        </div>
+        <div class="style-name">Geométrico Sagrado</div>
+        <p class="style-desc">Formas precisas, ângulos perfeitos, simetria absoluta. A geometria sagrada como forma de arte corporal. Exige precisão técnica e um olho apurado para a perfeição.</p>
+        <div class="style-tags"><span class="flash-tag gold">✦ Técnico</span><span class="flash-tag">Preciso</span><span class="flash-tag">Simétrico</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BODY PLACEMENT -->
+<div class="placement-section" id="colocacao">
+  <div class="section-hdr fade-in">
+    <span class="section-hdr-label">Guia de colocação</span>
+    <div class="section-hdr-line"></div>
+    <span class="section-hdr-num">Onde tatuar?</span>
+  </div>
+  <div class="placement-grid">
+    <div class="placement-cell fade-in">
+      <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+        <rect x="20" y="8" width="40" height="52" rx="20" stroke="#b8922a" stroke-width="0.8" fill="none"/>
+        <line x1="40" y1="60" x2="40" y2="72" stroke="#b8922a" stroke-width="0.8"/>
+        <path d="M28,68 L40,72 L52,68" stroke="#b8922a" stroke-width="0.6" fill="none"/>
+        <line x1="20" y1="32" x2="8" y2="28" stroke="#b8922a" stroke-width="0.7"/>
+        <line x1="60" y1="32" x2="72" y2="28" stroke="#b8922a" stroke-width="0.7"/>
+        <circle cx="40" cy="20" r="5" stroke="#b8922a" stroke-width="0.5" fill="none"/>
+      </svg>
+      <div class="placement-name">Antebraço</div>
+      <p class="placement-desc">O mais versátil. Visível, com espaço generoso e dor moderada.</p>
+      <div class="placement-pain"><div class="pain-dot active"></div><div class="pain-dot active"></div><div class="pain-dot"></div><div class="pain-dot"></div><div class="pain-dot"></div></div>
+    </div>
+    <div class="placement-cell fade-in">
+      <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+        <path d="M20,28 Q20,14 40,12 Q60,14 60,28" stroke="#b8922a" stroke-width="0.8" fill="none"/>
+        <path d="M20,28 L16,52 Q16,68 40,70 Q64,68 64,52 L60,28" stroke="#b8922a" stroke-width="0.7" fill="none"/>
+        <path d="M28,28 Q28,22 40,22 Q52,22 52,28" stroke="#b8922a" stroke-width="0.4" fill="none"/>
+        <line x1="40" y1="12" x2="40" y2="8" stroke="#b8922a" stroke-width="0.6"/>
+      </svg>
+      <div class="placement-name">Clavícula</div>
+      <p class="placement-desc">Elegante e discreta. Perfeita para designs simétricos e pequenos.</p>
+      <div class="placement-pain"><div class="pain-dot active"></div><div class="pain-dot active"></div><div class="pain-dot active"></div><div class="pain-dot"></div><div class="pain-dot"></div></div>
+    </div>
+    <div class="placement-cell fade-in">
+      <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+        <ellipse cx="40" cy="40" rx="22" ry="30" stroke="#b8922a" stroke-width="0.8" fill="none"/>
+        <ellipse cx="40" cy="40" rx="14" ry="22" stroke="#b8922a" stroke-width="0.4" fill="none"/>
+        <line x1="18" y1="40" x2="62" y2="40" stroke="#b8922a" stroke-width="0.4"/>
+      </svg>
+      <div class="placement-name">Costela</div>
+      <p class="placement-desc">Espaço grande, muito sensível. Para quem quer um design maior.</p>
+      <div class="placement-pain"><div class="pain-dot active"></div><div class="pain-dot active"></div><div class="pain-dot active"></div><div class="pain-dot active"></div><div class="pain-dot"></div></div>
+    </div>
+    <div class="placement-cell fade-in">
+      <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+        <path d="M24,20 Q16,28 16,44 Q16,62 24,68 Q32,74 40,72 Q48,74 56,68 Q64,62 64,44 Q64,28 56,20" stroke="#b8922a" stroke-width="0.8" fill="none"/>
+        <path d="M28,20 Q24,14 28,10 Q34,8 40,10" stroke="#b8922a" stroke-width="0.6" fill="none"/>
+        <path d="M52,20 Q56,14 52,10 Q46,8 40,10" stroke="#b8922a" stroke-width="0.6" fill="none"/>
+      </svg>
+      <div class="placement-name">Perna</div>
+      <p class="placement-desc">Muito espaço disponível e dor moderada. Ótima cicatrização.</p>
+      <div class="placement-pain"><div class="pain-dot active"></div><div class="pain-dot active"></div><div class="pain-dot"></div><div class="pain-dot"></div><div class="pain-dot"></div></div>
+    </div>
+    <div class="placement-cell fade-in">
+      <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+        <rect x="24" y="28" width="32" height="20" rx="10" stroke="#b8922a" stroke-width="0.8" fill="none"/>
+        <line x1="40" y1="48" x2="40" y2="62" stroke="#b8922a" stroke-width="0.8"/>
+        <circle cx="33" cy="38" r="4" stroke="#b8922a" stroke-width="0.5" fill="none"/>
+        <circle cx="47" cy="38" r="4" stroke="#b8922a" stroke-width="0.5" fill="none"/>
+        <path d="M24,38 L12,36" stroke="#b8922a" stroke-width="0.6"/>
+        <path d="M56,38 L68,36" stroke="#b8922a" stroke-width="0.6"/>
+      </svg>
+      <div class="placement-name">Pulso</div>
+      <p class="placement-desc">Clássico e visível. Designs pequenos e delicados. Moderadamente sensível.</p>
+      <div class="placement-pain"><div class="pain-dot active"></div><div class="pain-dot active"></div><div class="pain-dot active"></div><div class="pain-dot"></div><div class="pain-dot"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STUDIO CTA -->
+<div class="studio-cta fade-in" id="estudio">
+  <div class="studio-inner">
+    <div class="studio-illustration">
+      <div class="studio-bg">A</div>
+      <svg width="300" height="360" viewBox="0 0 300 360" fill="none">
+        <path d="M150,340 Q150,240 150,180" stroke="rgba(184,146,42,0.5)" stroke-width="1"/>
+        <path d="M150,300 Q120,272 98,252" stroke="rgba(184,146,42,0.4)" fill="none" stroke-width="0.8"/>
+        <path d="M150,280 Q180,252 202,232" stroke="rgba(184,146,42,0.4)" fill="none" stroke-width="0.8"/>
+        <path d="M150,260 Q126,238 108,218" stroke="rgba(184,146,42,0.3)" fill="none" stroke-width="0.7"/>
+        <path d="M150,248 Q174,226 192,206" stroke="rgba(184,146,42,0.3)" fill="none" stroke-width="0.7"/>
+        <path d="M98,252 Q82,238 84,222 Q98,228 98,252Z" stroke="rgba(184,146,42,0.35)" fill="none" stroke-width="0.5"/>
+        <path d="M202,232 Q218,218 216,202 Q202,208 202,232Z" stroke="rgba(184,146,42,0.35)" fill="none" stroke-width="0.5"/>
+        <circle cx="150" cy="140" r="55" stroke="rgba(184,146,42,0.5)" stroke-width="0.7" fill="none"/>
+        <circle cx="150" cy="140" r="36" stroke="rgba(184,146,42,0.35)" stroke-width="0.5" fill="none"/>
+        <circle cx="150" cy="140" r="18" stroke="rgba(184,146,42,0.4)" stroke-width="0.5" fill="none"/>
+        <path d="M150,85 Q176,98 176,140 Q176,182 150,195 Q124,182 124,140 Q124,98 150,85Z" stroke="rgba(184,146,42,0.4)" fill="none" stroke-width="0.5"/>
+        <path d="M128,98 Q138,76 150,70 Q162,76 172,98" stroke="rgba(184,146,42,0.3)" fill="none" stroke-width="0.4"/>
+        <path d="M128,182 Q138,204 150,210 Q162,204 172,182" stroke="rgba(184,146,42,0.3)" fill="none" stroke-width="0.4"/>
+        <path d="M150,50 Q154,42 150,36 Q146,42 150,50Z" stroke="rgba(184,146,42,0.3)" fill="none" stroke-width="0.4"/>
+        <circle cx="118" cy="26" r="3" stroke="rgba(184,146,42,0.3)" stroke-width="0.4" fill="none"/>
+        <circle cx="186" cy="22" r="2.5" stroke="rgba(184,146,42,0.3)" stroke-width="0.4" fill="none"/>
+        <circle cx="100" cy="50" r="2" fill="rgba(184,146,42,0.2)"/>
+        <circle cx="202" cy="46" r="2" fill="rgba(184,146,42,0.2)"/>
+      </svg>
+    </div>
+    <div class="studio-content">
+      <h2>Encontraste o teu design.<br>Agora vem <em>criá-lo.</em></h2>
+      <p>O André Hamsik Tattoo Studio, em Rio de Mouro, especializa-se em tatuagens de linha fina. Cada design do nosso catálogo é adaptado especificamente para ti — o teu corpo, a tua história, o teu estilo.</p>
+      <p>Marca uma consulta gratuita e traze as tuas referências. Juntos criamos algo que só tu tens.</p>
+      <div class="studio-details">
+        <div class="sdr"><span class="sdl">Estúdio</span><span class="sdv">André Hamsik Tattoo Studio</span></div>
+        <div class="sdr"><span class="sdl">Localização</span><span class="sdv">Rio de Mouro, Sintra</span></div>
+        <div class="sdr"><span class="sdl">Especialidade</span><span class="sdv">Tatuagem de Linha Fina</span></div>
+        <div class="sdr"><span class="sdl">Horário</span><span class="sdv">Seg–Sáb · 10h–19h</span></div>
+      </div>
+      <a href="mailto:info@andrehamsik.pt" class="btn-gold">Marcar Consulta Gratuita</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Flash<em>Book</em></div>
+      <p class="footer-desc">O catálogo definitivo de designs de tatuagem de linha fina. Uma publicação do André Hamsik Tattoo Studio, Rio de Mouro, Sintra.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Catálogo</h4>
+      <a onclick="openDesign(0)">Rosa Botânica Clássica</a>
+      <a onclick="openDesign(1)">Lua Crescente & Estrelas</a>
+      <a onclick="openDesign(2)">Borboleta Delicada</a>
+      <a onclick="openDesign(3)">Serpente Enrolada</a>
+      <a onclick="openDesign(4)">Mandala Sagrada</a>
+      <a onclick="openDesign(5)">Olho Místico</a>
+      <a onclick="openDesign(6)">Gato de Linha Fina</a>
+      <a onclick="openDesign(7)">Constelação de Orion</a>
+    </div>
+    <div class="footer-col">
+      <h4>Explorar</h4>
+      <a href="#catalogo">Catálogo Completo</a>
+      <a href="#estilos">Guia de Estilos</a>
+      <a href="#colocacao">Guia de Colocação</a>
+      <a href="#estudio">André Hamsik Studio</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 FlashBook · André Hamsik Tattoo Studio · Rio de Mouro</span>
+    <span>Catálogo de Linha Fina · Portugal</span>
+  </div>
+</footer>
+
+<!-- DESIGN OVERLAY -->
+<div class="article-overlay" id="article-overlay"><div id="article-content"></div></div>
+<button class="article-close" id="article-close" onclick="closeDesign()">✕ Fechar</button>
+
+<script>
+const designs=[
+  {cat:"Botânico · Destaque",name:"Rosa Botânica Clássica",
+  svgLarge:`<svg width="240" height="280" viewBox="0 0 240 280" fill="none">
+    <circle cx="120" cy="95" r="60" stroke="rgba(184,146,42,0.7)" stroke-width="0.8" fill="none"/>
+    <circle cx="120" cy="95" r="38" stroke="rgba(184,146,42,0.5)" stroke-width="0.6" fill="none"/>
+    <circle cx="120" cy="95" r="20" stroke="rgba(184,146,42,0.6)" stroke-width="0.5" fill="none"/>
+    <path d="M120,35 Q150,52 150,95 Q150,138 120,155 Q90,138 90,95 Q90,52 120,35Z" stroke="rgba(184,146,42,0.5)" fill="none" stroke-width="0.6"/>
+    <path d="M94,56 Q106,28 120,22 Q134,28 146,56" stroke="rgba(184,146,42,0.4)" fill="none" stroke-width="0.5"/>
+    <path d="M94,134 Q106,162 120,168 Q134,162 146,134" stroke="rgba(184,146,42,0.4)" fill="none" stroke-width="0.5"/>
+    <line x1="120" y1="155" x2="120" y2="248" stroke="rgba(184,146,42,0.6)" stroke-width="0.9"/>
+    <path d="M120,214 Q96,196 88,176" stroke="rgba(184,146,42,0.5)" fill="none" stroke-width="0.6"/>
+    <path d="M120,204 Q144,186 152,166" stroke="rgba(184,146,42,0.5)" fill="none" stroke-width="0.6"/>
+    <circle cx="92" cy="190" r="7" stroke="rgba(184,146,42,0.45)" stroke-width="0.5" fill="none"/>
+    <circle cx="150" cy="178" r="7" stroke="rgba(184,146,42,0.45)" stroke-width="0.5" fill="none"/>
+  </svg>`,
+  desc:"A rosa de linha fina é o design mais pedido em estúdios de tatuagem de todo o mundo — e percebe-se porquê.",
+  body:`<p>A rosa de linha fina representa a síntese perfeita entre beleza e técnica. É simultaneamente um dos designs mais simples de conceber e dos mais difíceis de executar bem. Os traços que definem as pétalas precisam de ser incrivelmente consistentes — uma variação de décimos de milímetro nota-se.</p>
+  <h2>Porquê a rosa?</h2>
+  <p>A rosa tem séculos de simbolismo acumulado — amor, beleza, força, renovação. Na tatuagem de linha fina, esse simbolismo ganha uma nova camada: a delicadeza dos traços reflete a própria natureza efémera da beleza. É uma obra de arte que envelhece com quem a usa.</p>
+  <div class="design-spec-grid">
+    <div class="design-spec-cell"><div class="design-spec-label">Duração</div><div class="design-spec-val">45–90 min</div></div>
+    <div class="design-spec-cell"><div class="design-spec-label">Complexidade</div><div class="design-spec-val">Média</div></div>
+    <div class="design-spec-cell"><div class="design-spec-label">Melhor em</div><div class="design-spec-val">Antebraço, tornozelo</div></div>
+  </div>
+  <h2>Variações <em>possíveis</em></h2>
+  <p>Rosa única com caule longo · Rosa com botão fechado · Rosa com orvalho (pontos de dotwork) · Rosa com folhas de samambaia · Buquê de rosas múltiplas · Rosa com geometria no centro.</p>
+  <div class="inspiration-grid">
+    <div class="inspo-cell"><svg width="80" height="90" viewBox="0 0 80 90" fill="none"><circle cx="40" cy="30" r="20" stroke="#16130f" stroke-width="0.6" fill="none"/><circle cx="40" cy="30" r="11" stroke="#16130f" stroke-width="0.4" fill="none"/><path d="M40,10 Q52,18 52,30 Q52,42 40,50 Q28,42 28,30 Q28,18 40,10Z" stroke="#16130f" stroke-width="0.4" fill="none"/><line x1="40" y1="50" x2="40" y2="82" stroke="#16130f" stroke-width="0.7"/></svg></div>
+    <div class="inspo-cell"><svg width="80" height="90" viewBox="0 0 80 90" fill="none"><circle cx="40" cy="32" r="24" stroke="#16130f" stroke-width="0.6" fill="none"/><path d="M40,8 Q56,18 56,32 Q56,46 40,56 Q24,46 24,32 Q24,18 40,8Z" stroke="#16130f" stroke-width="0.5" fill="none"/><path d="M26,18 Q32,6 40,2 Q48,6 54,18" stroke="#16130f" stroke-width="0.4" fill="none"/><line x1="40" y1="56" x2="40" y2="82" stroke="#16130f" stroke-width="0.7"/><path d="M40,72 Q30,66 27,58" stroke="#16130f" stroke-width="0.5" fill="none"/></svg></div>
+    <div class="inspo-cell"><svg width="80" height="90" viewBox="0 0 80 90" fill="none"><circle cx="28" cy="28" r="14" stroke="#16130f" stroke-width="0.5" fill="none"/><circle cx="52" cy="36" r="12" stroke="#16130f" stroke-width="0.5" fill="none"/><circle cx="38" cy="50" r="10" stroke="#16130f" stroke-width="0.5" fill="none"/><path d="M28,42 Q32,60 38,72" stroke="#16130f" stroke-width="0.7" fill="none"/><path d="M52,48 Q48,60 38,72" stroke="#16130f" stroke-width="0.6" fill="none"/></svg></div>
+  </div>
+  <div class="studio-callout">No <strong>André Hamsik Tattoo Studio</strong>, em Rio de Mouro, a rosa botânica é um dos designs mais pedidos — e nunca fazemos dois iguais. Cada rosa é desenhada especificamente para o corpo e a personalidade de quem a vai usar.</div>`},
+
+  {cat:"Celestial",name:"Lua Crescente & Estrelas",
+  svgLarge:`<svg width="220" height="240" viewBox="0 0 220 240" fill="none">
+    <path d="M110,20 Q158,50 155,110 Q152,165 110,185 Q140,158 137,108 Q134,56 110,20Z" stroke="rgba(184,146,42,0.7)" stroke-width="0.9" fill="none"/>
+    <path d="M42,68 L46,56 L50,68 L62,72 L50,76 L46,88 L42,76 L30,72Z" stroke="rgba(184,146,42,0.6)" stroke-width="0.6" fill="none"/>
+    <circle cx="172" cy="98" r="7" stroke="rgba(184,146,42,0.5)" stroke-width="0.5" fill="none"/>
+    <circle cx="28" cy="130" r="5" stroke="rgba(184,146,42,0.5)" stroke-width="0.5" fill="none"/>
+    <circle cx="160" cy="38" r="3.5" fill="rgba(184,146,42,0.4)"/>
+    <circle cx="22" cy="80" r="3" fill="rgba(184,146,42,0.4)"/>
+    <circle cx="185" cy="142" r="3" fill="rgba(184,146,42,0.3)"/>
+    <circle cx="50" cy="20" r="2.5" fill="rgba(184,146,42,0.3)"/>
+    <circle cx="190" cy="58" r="2" fill="rgba(184,146,42,0.25)"/>
+    <circle cx="15" cy="55" r="2" fill="rgba(184,146,42,0.25)"/>
+  </svg>`,
+  desc:"Mística, elegante e atemporal — a lua crescente com estrelas é um dos designs celestiais mais procurados.",
+  body:`<p>A lua crescente tem sido símbolo de mistério, feminilidade e renovação em culturas de todo o mundo. Na tatuagem de linha fina, ganha uma leveza que a torna perfeitamente adequada a quem quer algo discreto mas com profundidade simbólica.</p>
+  <h2>O simbolismo da lua</h2>
+  <p>A lua crescente representa transição — o momento entre a escuridão e a luz. É um símbolo de esperança, de renovação e de ciclos naturais. Combinada com estrelas, cria uma composição celestial que evoca noites estreladas e sonhos maiores.</p>
+  <div class="design-spec-grid">
+    <div class="design-spec-cell"><div class="design-spec-label">Duração</div><div class="design-spec-val">30–60 min</div></div>
+    <div class="design-spec-cell"><div class="design-spec-label">Complexidade</div><div class="design-spec-val">Baixa–Média</div></div>
+    <div class="design-spec-cell"><div class="design-spec-label">Melhor em</div><div class="design-spec-val">Pulso, pescoço, tornozelo</div></div>
+  </div>
+  <div class="studio-callout">No <strong>André Hamsik Tattoo Studio</strong>, em Rio de Mouro, a lua crescente é um dos designs mais personalizáveis — a posição das estrelas, o tamanho da lua, a adição de constelações específicas. Trazemos o céu para a tua pele.</div>`},
+
+  {cat:"Animais",name:"Borboleta Delicada",
+  svgLarge:`<svg width="240" height="200" viewBox="0 0 240 200" fill="none">
+    <path d="M120,100 Q88,60 54,64 Q36,78 54,96 Q72,114 120,100Z" stroke="rgba(184,146,42,0.7)" stroke-width="0.8" fill="none"/>
+    <path d="M120,100 Q152,60 186,64 Q204,78 186,96 Q168,114 120,100Z" stroke="rgba(184,146,42,0.7)" stroke-width="0.8" fill="none"/>
+    <path d="M120,100 Q92,124 68,136 Q50,144 54,156 Q68,162 120,100Z" stroke="rgba(184,146,42,0.7)" stroke-width="0.8" fill="none"/>
+    <path d="M120,100 Q148,124 172,136 Q190,144 186,156 Q172,162 120,100Z" stroke="rgba(184,146,42,0.7)" stroke-width="0.8" fill="none"/>
+    <path d="M120,74 Q116,88 120,100 Q124,88 120,74Z" stroke="rgba(184,146,42,0.6)" fill="none" stroke-width="0.6"/>
+    <line x1="120" y1="74" x2="110" y2="60" stroke="rgba(184,146,42,0.5)" stroke-width="0.5"/>
+    <line x1="120" y1="74" x2="130" y2="60" stroke="rgba(184,146,42,0.5)" stroke-width="0.5"/>
+    <path d="M72,78 Q82,68 94,72" stroke="rgba(184,146,42,0.4)" fill="none" stroke-width="0.4"/>
+    <path d="M168,78 Q158,68 146,72" stroke="rgba(184,146,42,0.4)" fill="none" stroke-width="0.4"/>
+    <circle cx="82" cy="82" r="4" stroke="rgba(184,146,42,0.3)" stroke-width="0.4" fill="none"/>
+    <circle cx="158" cy="82" r="4" stroke="rgba(184,146,42,0.3)" stroke-width="0.4" fill="none"/>
+  </svg>`,
+  desc:"Transformação e leveza em traços finos. A borboleta de linha fina é símbolo de mudança e de beleza efémera.",
+  body:`<p>A borboleta é universal — em praticamente todas as culturas do mundo representa transformação, renascimento e liberdade. Na tatuagem de linha fina, a delicadeza das asas ganha uma dimensão extra quando traduzida em traços mínimos e precisos.</p>
+  <h2>Um símbolo de transformação</h2>
+  <p>Muitas pessoas escolhem a borboleta para marcar um momento de mudança na vida — o fim de uma relação, a superação de uma doença, uma mudança de país, o início de uma nova fase. É um design que carrega significado sem precisar de o explicar.</p>
+  <div class="design-spec-grid">
+    <div class="design-spec-cell"><div class="design-spec-label">Duração</div><div class="design-spec-val">30–75 min</div></div>
+    <div class="design-spec-cell"><div class="design-spec-label">Complexidade</div><div class="design-spec-val">Média</div></div>
+    <div class="design-spec-cell"><div class="design-spec-label">Melhor em</div><div class="design-spec-val">Pulso, pescoço, ombro</div></div>
+  </div>
+  <div class="studio-callout">No <strong>André Hamsik Tattoo Studio</strong>, em Rio de Mouro, a borboleta de linha fina é um dos designs que mais nos satisfaz — a simetria das asas exige precisão absoluta e o resultado é sempre surpreendente.</div>`},
+
+  {cat:"Serpente",name:"Serpente Enrolada",
+  svgLarge:`<svg width="200" height="260" viewBox="0 0 200 260" fill="none">
+    <path d="M100,250 Q74,226 76,200 Q78,176 58,154 Q38,132 42,108 Q46,84 66,80" stroke="rgba(184,146,42,0.6)" stroke-width="0.9" fill="none"/>
+    <ellipse cx="84" cy="72" rx="20" ry="12" stroke="rgba(184,146,42,0.7)" stroke-width="0.8" fill="none" transform="rotate(-20,84,72)"/>
+    <circle cx="90" cy="68" r="2.5" fill="rgba(184,146,42,0.6)"/>
+    <path d="M98,80 L106,76 M106,76 L109,72 M106,76 L109,80" stroke="rgba(184,146,42,0.5)" fill="none" stroke-width="0.5"/>
+    <circle cx="68" cy="160" r="22" stroke="rgba(184,146,42,0.4)" fill="none" stroke-width="0.5"/>
+    <circle cx="68" cy="160" r="12" stroke="rgba(184,146,42,0.3)" fill="none" stroke-width="0.4"/>
+    <path d="M128,138 Q132,126 126,116 Q118,124 128,138Z" stroke="rgba(184,146,42,0.4)" fill="none" stroke-width="0.5"/>
+    <path d="M124,172 Q130,162 126,152 Q118,158 124,172Z" stroke="rgba(184,146,42,0.35)" fill="none" stroke-width="0.45"/>
+  </svg>`,
+  desc:"Mistério, transformação e poder — a serpente em linha fina é um dos designs mais dramáticos e elegantes.",
+  body:`<p>A serpente é um dos símbolos mais antigos e complexos da humanidade. Na mitologia grega, é associada à cura e ao conhecimento (o bastão de Asclépio). No Oriente, representa sabedoria e proteção. Na cultura ocidental moderna, é símbolo de transformação — a serpente que troca de pele.</p>
+  <h2>A serpente na linha fina</h2>
+  <p>Traduzir a serpente em linha fina é um exercício de elegância — as escamas, o olhar penetrante, o corpo que se enrola com graça natural. O desafio está em manter a tensão visual com o mínimo de linhas.</p>
+  <div class="design-spec-grid">
+    <div class="design-spec-cell"><div class="design-spec-label">Duração</div><div class="design-spec-val">60–120 min</div></div>
+    <div class="design-spec-cell"><div class="design-spec-label">Complexidade</div><div class="design-spec-val">Alta</div></div>
+    <div class="design-spec-cell"><div class="design-spec-label">Melhor em</div><div class="design-spec-val">Antebraço, perna, costela</div></div>
+  </div>
+  <div class="studio-callout">No <strong>André Hamsik Tattoo Studio</strong>, em Rio de Mouro, a serpente de linha fina é um dos designs que mais exige do tatuador — e dos que mais nos orgulha quando o resultado final emerge. Um design para quem não tem medo de se destacar.</div>`},
+
+  {cat:"Mandala · Geométrico",name:"Mandala Sagrada Completa",
+  svgLarge:`<svg width="260" height="260" viewBox="0 0 260 260" fill="none">
+    <circle cx="130" cy="130" r="110" stroke="rgba(184,146,42,0.3)" stroke-width="0.5" fill="none"/>
+    <circle cx="130" cy="130" r="88" stroke="rgba(184,146,42,0.25)" stroke-width="0.4" fill="none"/>
+    <circle cx="130" cy="130" r="66" stroke="rgba(184,146,42,0.4)" stroke-width="0.5" fill="none"/>
+    <circle cx="130" cy="130" r="44" stroke="rgba(184,146,42,0.5)" stroke-width="0.5" fill="none"/>
+    <circle cx="130" cy="130" r="22" stroke="rgba(184,146,42,0.6)" stroke-width="0.5" fill="none"/>
+    <circle cx="130" cy="130" r="8" stroke="rgba(184,146,42,0.7)" stroke-width="0.5" fill="none"/>
+    <circle cx="130" cy="130" r="3" fill="rgba(184,146,42,0.5)"/>
+    <line x1="130" y1="20" x2="130" y2="240" stroke="rgba(184,146,42,0.2)" stroke-width="0.3"/>
+    <line x1="20" y1="130" x2="240" y2="130" stroke="rgba(184,146,42,0.2)" stroke-width="0.3"/>
+    <line x1="52" y1="52" x2="208" y2="208" stroke="rgba(184,146,42,0.2)" stroke-width="0.3"/>
+    <line x1="208" y1="52" x2="52" y2="208" stroke="rgba(184,146,42,0.2)" stroke-width="0.3"/>
+    <line x1="20" y1="90" x2="240" y2="170" stroke="rgba(184,146,42,0.12)" stroke-width="0.2"/>
+    <line x1="240" y1="90" x2="20" y2="170" stroke="rgba(184,146,42,0.12)" stroke-width="0.2"/>
+    <line x1="90" y1="20" x2="170" y2="240" stroke="rgba(184,146,42,0.12)" stroke-width="0.2"/>
+    <line x1="170" y1="20" x2="90" y2="240" stroke="rgba(184,146,42,0.12)" stroke-width="0.2"/>
+    <path d="M130,86 L136,108 L130,102 L124,108Z" stroke="rgba(184,146,42,0.5)" fill="none" stroke-width="0.5"/>
+    <path d="M130,174 L136,152 L130,158 L124,152Z" stroke="rgba(184,146,42,0.5)" fill="none" stroke-width="0.5"/>
+    <path d="M86,130 L108,124 L102,130 L108,136Z" stroke="rgba(184,146,42,0.5)" fill="none" stroke-width="0.5"/>
+    <path d="M174,130 L152,124 L158,130 L152,136Z" stroke="rgba(184,146,42,0.5)" fill="none" stroke-width="0.5"/>
+    <circle cx="130" cy="64" r="7" stroke="rgba(184,146,42,0.4)" stroke-width="0.4" fill="none"/>
+    <circle cx="130" cy="196" r="7" stroke="rgba(184,146,42,0.4)" stroke-width="0.4" fill="none"/>
+    <circle cx="64" cy="130" r="7" stroke="rgba(184,146,42,0.4)" stroke-width="0.4" fill="none"/>
+    <circle cx="196" cy="130" r="7" stroke="rgba(184,146,42,0.4)" stroke-width="0.4" fill="none"/>
+  </svg>`,
+  desc:"Geometria sagrada com 8 eixos de simetria perfeita. Um dos designs mais técnicos e imponentes da linha fina.",
+  body:`<p>A mandala (do sânscrito: "círculo sagrado") é simultaneamente um símbolo espiritual e um exercício de geometria pura. Na tatuagem de linha fina, a mandala representa o pináculo técnico — cada linha tem de ser perfeita, cada eixo tem de ser simétrico, cada círculo concêntrico tem de ser equidistante.</p>
+  <h2>A geometria como meditação</h2>
+  <p>Tatuar uma mandala completa é um processo quase meditativo — tanto para o tatuador quanto para quem recebe o design. O processo lento e preciso de criar os padrões tem uma qualidade quase hipnótica. O resultado é uma obra de arte permanente com séculos de simbolismo.</p>
+  <div class="design-spec-grid">
+    <div class="design-spec-cell"><div class="design-spec-label">Duração</div><div class="design-spec-val">120–240 min</div></div>
+    <div class="design-spec-cell"><div class="design-spec-label">Complexidade</div><div class="design-spec-val">Muito alta</div></div>
+    <div class="design-spec-cell"><div class="design-spec-label">Melhor em</div><div class="design-spec-val">Costas, ombro, coxa</div></div>
+  </div>
+  <div class="studio-callout">No <strong>André Hamsik Tattoo Studio</strong>, em Rio de Mouro, a mandala sagrada é reservada para sessões longas e clientes que sabem o que querem. É um compromisso — mas o resultado é simplesmente extraordinário.</div>`},
+
+  {cat:"Místico",name:"Olho Místico",
+  svgLarge:`<svg width="260" height="200" viewBox="0 0 260 200" fill="none">
+    <path d="M20,100 Q130,30 240,100 Q130,170 20,100Z" stroke="rgba(184,146,42,0.7)" stroke-width="0.9" fill="none"/>
+    <circle cx="130" cy="100" r="42" stroke="rgba(184,146,42,0.6)" stroke-width="0.7" fill="none"/>
+    <circle cx="130" cy="100" r="26" stroke="rgba(184,146,42,0.5)" stroke-width="0.6" fill="none"/>
+    <circle cx="130" cy="100" r="12" fill="rgba(184,146,42,0.1)"/>
+    <circle cx="140" cy="92" r="7" fill="rgba(184,146,42,0.5)"/>
+    <line x1="74" y1="58" x2="70" y2="40" stroke="rgba(184,146,42,0.4)" stroke-width="0.4"/>
+    <line x1="96" y1="46" x2="94" y2="28" stroke="rgba(184,146,42,0.4)" stroke-width="0.4"/>
+    <line x1="120" y1="40" x2="120" y2="22" stroke="rgba(184,146,42,0.4)" stroke-width="0.4"/>
+    <line x1="144" y1="46" x2="146" y2="28" stroke="rgba(184,146,42,0.4)" stroke-width="0.4"/>
+    <line x1="166" y1="56" x2="170" y2="38" stroke="rgba(184,146,42,0.4)" stroke-width="0.4"/>
+    <line x1="186" y1="70" x2="192" y2="54" stroke="rgba(184,146,42,0.4)" stroke-width="0.4"/>
+    <path d="M130,142 Q124,158 130,170 Q136,158 130,142Z" stroke="rgba(184,146,42,0.5)" fill="none" stroke-width="0.5"/>
+  </svg>`,
+  desc:"Proteção, intuição e mistério. O olho que tudo vê é um dos designs mais carregados de simbolismo em toda a tatuagem.",
+  body:`<p>O olho, em diversas tradições espirituais, representa proteção contra o mal, clareza de visão e intuição aguçada. O "Olho de Hórus" egípcio, o "Nazar" turco, o "Terço Olhado" português — todas as culturas têm a sua versão do olho protetor.</p>
+  <h2>Na linha fina</h2>
+  <p>Traduzir o olho em linha fina é um exercício de equilíbrio — a pupila, a íris, as pálpebras e os cílios precisam de coexistir em harmonia. A lágrima, quando presente, adiciona uma dimensão emocional que transforma o design.</p>
+  <div class="design-spec-grid">
+    <div class="design-spec-cell"><div class="design-spec-label">Duração</div><div class="design-spec-val">45–90 min</div></div>
+    <div class="design-spec-cell"><div class="design-spec-label">Complexidade</div><div class="design-spec-val">Média–Alta</div></div>
+    <div class="design-spec-cell"><div class="design-spec-label">Melhor em</div><div class="design-spec-val">Pulso, antebraço, peito</div></div>
+  </div>
+  <div class="studio-callout">No <strong>André Hamsik Tattoo Studio</strong>, em Rio de Mouro, o olho místico é um dos designs que mais nos dá gozo fazer — a precisão necessária para a íris e os cílios exige o melhor de nós. E o resultado é sempre hipnótico.</div>`},
+
+  {cat:"Animais",name:"Gato de Linha Fina",
+  svgLarge:`<svg width="200" height="240" viewBox="0 0 200 240" fill="none">
+    <circle cx="100" cy="88" r="44" stroke="rgba(184,146,42,0.6)" stroke-width="0.7" fill="none"/>
+    <path d="M62,56 L52,24 L84,50" stroke="rgba(184,146,42,0.7)" fill="none" stroke-width="0.7"/>
+    <path d="M138,56 L148,24 L116,50" stroke="rgba(184,146,42,0.7)" fill="none" stroke-width="0.7"/>
+    <path d="M66,54 L58,28 L80,48" stroke="rgba(184,146,42,0.3)" fill="none" stroke-width="0.3"/>
+    <path d="M134,54 L142,28 L120,48" stroke="rgba(184,146,42,0.3)" fill="none" stroke-width="0.3"/>
+    <path d="M74,84 Q82,74 90,84 Q82,94 74,84Z" stroke="rgba(184,146,42,0.6)" fill="none" stroke-width="0.6"/>
+    <path d="M110,84 Q118,74 126,84 Q118,94 110,84Z" stroke="rgba(184,146,42,0.6)" fill="none" stroke-width="0.6"/>
+    <path d="M97,96 L100,92 L103,96 L100,99Z" stroke="rgba(184,146,42,0.5)" fill="none" stroke-width="0.5"/>
+    <path d="M100,99 Q92,107 82,104" stroke="rgba(184,146,42,0.4)" fill="none" stroke-width="0.4"/>
+    <path d="M100,99 Q108,107 118,104" stroke="rgba(184,146,42,0.4)" fill="none" stroke-width="0.4"/>
+    <line x1="44" y1="90" x2="74" y2="90" stroke="rgba(184,146,42,0.4)" stroke-width="0.35"/>
+    <line x1="44" y1="85" x2="74" y2="88" stroke="rgba(184,146,42,0.4)" stroke-width="0.35"/>
+    <line x1="156" y1="90" x2="126" y2="90" stroke="rgba(184,146,42,0.4)" stroke-width="0.35"/>
+    <line x1="156" y1="85" x2="126" y2="88" stroke="rgba(184,146,42,0.4)" stroke-width="0.35"/>
+    <path d="M60,132 Q52,152 60,168 Q72,176 100,174 Q128,176 140,168 Q148,152 140,132" stroke="rgba(184,146,42,0.55)" fill="none" stroke-width="0.6"/>
+    <path d="M70,174 Q68,188 72,194" stroke="rgba(184,146,42,0.5)" fill="none" stroke-width="0.5"/>
+    <path d="M130,174 Q132,188 128,194" stroke="rgba(184,146,42,0.5)" fill="none" stroke-width="0.5"/>
+    <path d="M100,128 Q88,122 78,112 Q88,108 100,114 Q112,108 122,112 Q112,122 100,128Z" stroke="rgba(184,146,42,0.4)" fill="none" stroke-width="0.4"/>
+  </svg>`,
+  desc:"Elegância felina em traços mínimos. O gato de linha fina captura a graça natural deste animal em desenho puro.",
+  body:`<p>O gato — felino de graça incomparável — traduz-se de forma natural na linguagem da linha fina. As orelhas pontiagudas, os bigodes delicados, os olhos amendoados e o corpo fluido são elementos que ganham vida com poucos traços bem colocados.</p>
+  <h2>Um design cheio de personalidade</h2>
+  <p>O gato de linha fina tem uma qualidade especial — parece simples, mas esconde uma complexidade surpreendente. A proporção entre a cabeça e o corpo, o ângulo das orelhas, a expressão dos olhos — cada detalhe contribui para o carácter único do design.</p>
+  <div class="design-spec-grid">
+    <div class="design-spec-cell"><div class="design-spec-label">Duração</div><div class="design-spec-val">45–90 min</div></div>
+    <div class="design-spec-cell"><div class="design-spec-label">Complexidade</div><div class="design-spec-val">Média</div></div>
+    <div class="design-spec-cell"><div class="design-spec-label">Melhor em</div><div class="design-spec-val">Antebraço, tornozelo, coxa</div></div>
+  </div>
+  <div class="studio-callout">No <strong>André Hamsik Tattoo Studio</strong>, em Rio de Mouro, o gato de linha fina é um dos designs que mais fazemos com sorriso. É impossível ficar indiferente a um felino bem desenhado.</div>`},
+
+  {cat:"Celestial",name:"Constelação de Orion",
+  svgLarge:`<svg width="240" height="240" viewBox="0 0 240 240" fill="none">
+    <circle cx="120" cy="36" r="6" fill="rgba(184,146,42,0.7)"/>
+    <circle cx="154" cy="56" r="5" fill="rgba(184,146,42,0.7)"/>
+    <circle cx="86" cy="58" r="5" fill="rgba(184,146,42,0.7)"/>
+    <circle cx="94" cy="104" r="7" fill="rgba(184,146,42,0.7)"/>
+    <circle cx="148" cy="108" r="7" fill="rgba(184,146,42,0.7)"/>
+    <circle cx="120" cy="116" r="5" fill="rgba(184,146,42,0.5)"/>
+    <circle cx="84" cy="162" r="6" fill="rgba(184,146,42,0.7)"/>
+    <circle cx="158" cy="158" r="6" fill="rgba(184,146,42,0.7)"/>
+    <line x1="120" y1="36" x2="154" y2="56" stroke="rgba(184,146,42,0.4)" stroke-width="0.5"/>
+    <line x1="120" y1="36" x2="86" y2="58" stroke="rgba(184,146,42,0.4)" stroke-width="0.5"/>
+    <line x1="94" y1="104" x2="120" y2="116" stroke="rgba(184,146,42,0.5)" stroke-width="0.5"/>
+    <line x1="148" y1="108" x2="120" y2="116" stroke="rgba(184,146,42,0.5)" stroke-width="0.5"/>
+    <line x1="94" y1="104" x2="84" y2="162" stroke="rgba(184,146,42,0.4)" stroke-width="0.5"/>
+    <line x1="148" y1="108" x2="158" y2="158" stroke="rgba(184,146,42,0.4)" stroke-width="0.5"/>
+    <line x1="86" y1="58" x2="94" y2="104" stroke="rgba(184,146,42,0.35)" stroke-width="0.4"/>
+    <line x1="154" y1="56" x2="148" y2="108" stroke="rgba(184,146,42,0.35)" stroke-width="0.4"/>
+    <circle cx="50" cy="86" r="3" fill="rgba(184,146,42,0.3)"/>
+    <circle cx="192" cy="78" r="3" fill="rgba(184,146,42,0.3)"/>
+    <circle cx="34" cy="140" r="2" fill="rgba(184,146,42,0.2)"/>
+    <circle cx="210" cy="170" r="2" fill="rgba(184,146,42,0.2)"/>
+    <circle cx="104" cy="196" r="3" fill="rgba(184,146,42,0.25)"/>
+    <circle cx="172" cy="200" r="2.5" fill="rgba(184,146,42,0.2)"/>
+    <circle cx="140" cy="210" r="2" fill="rgba(184,146,42,0.18)"/>
+    <circle cx="68" cy="30" r="2" fill="rgba(184,146,42,0.2)"/>
+    <circle cx="190" cy="34" r="1.5" fill="rgba(184,146,42,0.18)"/>
+  </svg>`,
+  desc:"O céu noturno na tua pele. A constelação de Orion em linha fina — elegante, reconhecível e atemporal.",
+  body:`<p>Orion é uma das constelações mais reconhecíveis do céu noturno — visível em todo o mundo, em ambos os hemisférios. As três estrelas do "Cinto de Orion" (Mintaka, Alnilam e Alnitak) são imediatamente identificáveis e dão ao design uma âncora visual única.</p>
+  <h2>O céu como mapa pessoal</h2>
+  <p>Muitas pessoas escolhem a constelação do seu signo zodiacal, ou a constelação visível no céu no dia do seu nascimento. Outros escolhem Orion pela sua visibilidade e elegância. Em qualquer caso, é um design que conecta quem o usa com algo maior — o universo.</p>
+  <div class="design-spec-grid">
+    <div class="design-spec-cell"><div class="design-spec-label">Duração</div><div class="design-spec-val">30–60 min</div></div>
+    <div class="design-spec-cell"><div class="design-spec-label">Complexidade</div><div class="design-spec-val">Baixa</div></div>
+    <div class="design-spec-cell"><div class="design-spec-label">Melhor em</div><div class="design-spec-val">Pulso, clavícula, tornozelo</div></div>
+  </div>
+  <div class="studio-callout">No <strong>André Hamsik Tattoo Studio</strong>, em Rio de Mouro, a constelação de Orion — e qualquer outra constelação à escolha — é um dos designs que mais gosto temos em fazer. Simples, elegante, e com uma história de milhares de anos por trás.</div>`}
+];
+
+function openDesign(i){
+  const d=designs[i];
+  document.getElementById('article-content').innerHTML=`
+    <div class="design-hero">
+      <div class="design-hero-illustration">${d.svgLarge}</div>
+      <div class="design-hero-text">
+        <div class="design-hero-cat">${d.cat}</div>
+        <h1 class="design-hero-title">${d.name.replace(' ','<br><em>').replace(/<em>/,'<em>')}</h1>
+        <p class="design-hero-desc">${d.desc}</p>
+      </div>
+    </div>
+    <div class="design-body-wrap"><div class="design-body">${d.body}</div></div>`;
+  document.getElementById('article-overlay').classList.add('active');
+  document.getElementById('article-close').classList.add('visible');
+  document.getElementById('article-overlay').scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+function closeDesign(){
+  document.getElementById('article-overlay').classList.remove('active');
+  document.getElementById('article-close').classList.remove('visible');
+  document.body.style.overflow='';
+}
+const obs=new IntersectionObserver((e)=>{e.forEach((el,i)=>{if(el.isIntersecting){setTimeout(()=>el.target.classList.add('visible'),i*80);obs.unobserve(el.target);}});},{threshold:0.06});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
